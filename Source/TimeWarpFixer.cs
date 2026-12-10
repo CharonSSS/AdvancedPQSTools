@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using System.Linq;
 
 namespace AdvancedPQSTools
 {
@@ -23,10 +24,8 @@ namespace AdvancedPQSTools
             if (!fixedTimeWarp && TimeWarp.fetch != null)
             {
                 fixedTimeWarp = true;
-                ConfigNode twNode = null;
 
-                foreach (ConfigNode node in GameDatabase.Instance.GetConfigNodes("ADVANCEDPQSTOOLS"))
-                    twNode = node.GetNode("timeWarpRates");
+                ConfigNode twNode = GameDatabase.Instance.GetConfigNodes("REALSOLARSYSTEM").FirstOrDefault(n => n.HasNode("timeWarpRates"))?.GetNode("timeWarpRates");
 
                 Debug.Log("[AdvancedPQSTools] Setting TimeWarp rates...");
 

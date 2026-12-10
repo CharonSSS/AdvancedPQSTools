@@ -1,4 +1,5 @@
 ﻿using System.Collections;
+using System.Linq;
 using UnityEngine;
 using static RunwayCollisionHandler;
 
@@ -43,14 +44,16 @@ namespace AdvancedPQSTools
 
         public void Start()
         {
-            foreach (ConfigNode n in GameDatabase.Instance.GetConfigNodes("RUNWAYFIX"))
+            ConfigNode node = GameDatabase.Instance.GetConfigNodes("REALSOLARSYSTEM").FirstOrDefault(n => n.HasNode("RSSRUNWAYFIX"))?.GetNode("RSSRUNWAYFIX");
+
+            if (node != null)
             {
-                if (bool.TryParse(n.GetValue("debug"), out bool bTemp))
+                if (bool.TryParse(node.GetValue("debug"), out bool bTemp))
                 {
                     debug = bTemp;
                 }
 
-                if (float.TryParse(n.GetValue("holdThreshold"), out float fTemp))
+                if (float.TryParse(node.GetValue("holdThreshold"), out float fTemp))
                 {
                     holdThreshold = fTemp;
                 }
